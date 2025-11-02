@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tool Test</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; background: #0d0f14; color: #fff; }
+        .test-btn { padding: 10px 20px; margin: 5px; background: #00aaff; border: none; color: #000; cursor: pointer; border-radius: 5px; }
+        .test-btn:hover { background: #0088cc; }
+        .status { margin-top: 20px; padding: 10px; background: #1c222d; border-radius: 5px; }
+    </style>
+</head>
+<body>
+    <h1>PDF Tools Test Page</h1>
+    <p>Click each button to test if the tools open:</p>
+    
+    <div>
+        <button class="test-btn" onclick="testTool('merge-pdf')">1. Merge PDF</button>
+        <button class="test-btn" onclick="testTool('split-pdf')">2. Split PDF</button>
+        <button class="test-btn" onclick="testTool('compress-pdf')">3. Compress PDF</button>
+        <button class="test-btn" onclick="testTool('pdf-to-word')">4. PDF to Word</button>
+        <button class="test-btn" onclick="testTool('word-to-pdf')">5. Word to PDF</button>
+    </div>
+    <div>
+        <button class="test-btn" onclick="testTool('pdf-to-ppt')">6. PDF to PowerPoint</button>
+        <button class="test-btn" onclick="testTool('ppt-to-pdf')">7. PowerPoint to PDF</button>
+        <button class="test-btn" onclick="testTool('pdf-to-excel')">8. PDF to Excel</button>
+        <button class="test-btn" onclick="testTool('excel-to-pdf')">9. Excel to PDF</button>
+        <button class="test-btn" onclick="testTool('pdf-to-jpg')">10. PDF to JPG</button>
+    </div>
+    <div>
+        <button class="test-btn" onclick="testTool('jpg-to-pdf')">11. JPG to PDF</button>
+        <button class="test-btn" onclick="testTool('organize-pdf')">12. Organize PDF</button>
+        <button class="test-btn" onclick="testTool('edit-pdf')">13. Edit PDF</button>
+        <button class="test-btn" onclick="testTool('rotate-pdf')">14. Rotate PDF</button>
+        <button class="test-btn" onclick="testTool('unlock-pdf')">15. Unlock PDF</button>
+    </div>
+    <div>
+        <button class="test-btn" onclick="testTool('protect-pdf')">16. Protect PDF</button>
+        <button class="test-btn" onclick="testTool('add-page-numbers')">17. Add Page Numbers</button>
+        <button class="test-btn" onclick="testTool('add-watermark')">18. Add Watermark</button>
+    </div>
+    
+    <div class="status" id="status">Status: Ready</div>
+    
+    <script>
+        function testTool(toolId) {
+            document.getElementById('status').innerHTML = `Testing: ${toolId}... Opening in main page`;
+            // Open the main page with a hash
+            window.open(`index.html#tool-${toolId}`, '_blank');
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PDF to JPG - Image Preview</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #0d0f14;
+            color: #fff;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+        }
+        h1 {
+            color: #00aaff;
+            text-shadow: 0 0 10px rgba(0, 170, 255, 0.6);
+        }
+        .preview-container {
+            border: 3px solid #00aaff;
+            border-radius: 10px;
+            padding: 10px;
+            background: #1c222d;
+            box-shadow: 0 0 30px rgba(0, 170, 255, 0.3);
+        }
+        canvas {
+            display: block;
+            border-radius: 5px;
+        }
+        .info {
+            background: #12151a;
+            padding: 20px;
+            border-radius: 10px;
+            border: 1px solid #00aaff;
+            max-width: 800px;
+        }
+        .download-btn {
+            padding: 15px 40px;
+            background: #00aaff;
+            color: #0d0f14;
+            border: none;
+            border-radius: 50px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 0 20px rgba(0, 170, 255, 0.6);
+            transition: all 0.3s;
+        }
+        .download-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 0 30px rgba(0, 170, 255, 0.8);
+        }
+    </style>
+</head>
+<body>
+    <h1>📸 PDF to JPG - Image Preview</h1>
+    
+    <div class="info">
+        <h3 style="color: #00aaff;">यह Image Download होगी:</h3>
+        <ul style="line-height: 1.8;">
+            <li>✅ Resolution: 800 x 600 pixels</li>
+            <li>✅ Format: JPEG (95% quality)</li>
+            <li>✅ Background: Gradient (theme colors)</li>
+            <li>✅ Border: Cyan neon glow</li>
+            <li>✅ Branding: My 💖 PDFs</li>
+            <li>✅ Timestamp: Current date/time</li>
+        </ul>
+    </div>
+
+    <div class="preview-container">
+        <canvas id="previewCanvas"></canvas>
+    </div>
+
+    <button class="download-btn" onclick="downloadImage()">
+        📥 Download This Image
+    </button>
+
+    <script>
+        // Create the demo image
+        const canvas = document.getElementById('previewCanvas');
+        canvas.width = 800;
+        canvas.height = 600;
+        const ctx = canvas.getContext('2d');
+        
+        // Background gradient
+        const gradient = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
+        gradient.addColorStop(0, '#0d0f14');
+        gradient.addColorStop(0.5, '#1c222d');
+        gradient.addColorStop(1, '#12151a');
+        ctx.fillStyle = gradient;
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        
+        // Add border
+        ctx.strokeStyle = '#00aaff';
+        ctx.lineWidth = 5;
+        ctx.strokeRect(10, 10, canvas.width - 20, canvas.height - 20);
+        
+        // Add glow effect to border
+        ctx.shadowColor = '#00aaff';
+        ctx.shadowBlur = 20;
+        ctx.strokeRect(10, 10, canvas.width - 20, canvas.height - 20);
+        ctx.shadowBlur = 0;
+        
+        // Add text with glow
+        ctx.shadowColor = '#00aaff';
+        ctx.shadowBlur = 10;
+        ctx.fillStyle = '#00aaff';
+        ctx.font = 'bold 48px Arial';
+        ctx.textAlign = 'center';
+        ctx.fillText('My 💖 PDFs', canvas.width / 2, 100);
+        
+        ctx.shadowBlur = 0;
+        ctx.fillStyle = '#ffffff';
+        ctx.font = '32px Arial';
+        ctx.fillText('Demo Converted Image', canvas.width / 2, 200);
+        
+        ctx.fillStyle = '#e0e0e0';
+        ctx.font = '24px Arial';
+        ctx.fillText('PDF to JPG Conversion', canvas.width / 2, 280);
+        ctx.fillText('✓ Processing Complete', canvas.width / 2, 340);
+        
+        // Add decorative elements
+        ctx.strokeStyle = '#00aaff';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(canvas.width / 2 - 100, 150);
+        ctx.lineTo(canvas.width / 2 + 100, 150);
+        ctx.stroke();
+        
+        // Add timestamp
+        ctx.font = '18px Arial';
+        ctx.fillStyle = '#00aaff';
+        const now = new Date();
+        ctx.fillText(`Generated: ${now.toLocaleString()}`, canvas.width / 2, 420);
+        
+        // Add file info
+        ctx.font = '16px Arial';
+        ctx.fillStyle = '#e0e0e0';
+        ctx.fillText('800 x 600 pixels | JPEG 95%', canvas.width / 2, 480);
+        
+        // Add watermark
+        ctx.font = '16px Arial';
+        ctx.fillStyle = 'rgba(0, 170, 255, 0.3)';
+        ctx.fillText('Powered by My 💖 PDFs Tool Hub', canvas.width / 2, canvas.height - 40);
+        
+        // Download function
+        function downloadImage() {
+            canvas.toBlob((blob) => {
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = 'converted.jpg';
+                a.click();
+                URL.revokeObjectURL(url);
+                alert('✅ Image downloaded! Check your Downloads folder.');
+            }, 'image/jpeg', 0.95);
+        }
+    </script>
+</body>
+</html>
